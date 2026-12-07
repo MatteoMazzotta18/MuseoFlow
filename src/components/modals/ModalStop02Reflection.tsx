@@ -11,6 +11,11 @@ export const ModalStop02Reflection: React.FC = () => {
     goToScreen('route-map');
   };
 
+  const handleContinueToStop03 = () => {
+    closeStop02Reflection();
+    goToScreen('stop-03');
+  };
+
   return (
     <div className="modal-backdrop" onClick={closeStop02Reflection}>
       <div
@@ -41,6 +46,14 @@ export const ModalStop02Reflection: React.FC = () => {
         <div className="reflection-actions">
           <button
             className="modal-action-btn primary"
+            onClick={handleContinueToStop03}
+            data-name="Continuar a la parada 03"
+          >
+            <span>Continuar a la parada 03</span>
+          </button>
+
+          <button
+            className="modal-action-btn secondary"
             onClick={handleReturnToMap}
             data-name="Volver al mapa"
           >

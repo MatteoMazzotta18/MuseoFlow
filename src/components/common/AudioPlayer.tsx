@@ -2,24 +2,32 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, Headphones } from 'lucide-react';
 
 interface AudioPlayerProps {
+  heading?: string;
   title?: string;
   subtitle?: string;
   totalDurationSeconds?: number;
+  audioSrc?: string;
+  pendingNotice?: string;
 }
 
 export const AudioPlayer: React.FC<AudioPlayerProps> = ({
+  heading = 'Explicación: futurismo',
   title = 'Explicación educativa',
   subtitle = 'Audio disponible · Reproducir',
-  totalDurationSeconds = 38
+  totalDurationSeconds = 38,
+  audioSrc,
+  pendingNotice
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [speed, setSpeed] = useState<number>(1);
   const audioContextRef = useRef<AudioContext | null>(null);
   const oscillatorRef = useRef<OscillatorNode | null>(null);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
 
-  // Audio timer loop
+  // Audio timer loop (used when audioSrc is not provided)
   useEffect(() => {
+    if (audioSrc) return;
     let interval: number;
     if (isPlaying) {
       interval = window.setInterval(() => {
@@ -33,10 +41,33 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
       }, 500);
     }
     return () => clearInterval(interval);
-  }, [isPlaying, speed, totalDurationSeconds]);
+  }, [isPlaying, speed, totalDurationSeconds, audioSrc]);
 
-  // Gentle museum ambient tone via Web Audio API when playing
+  useEffect(() => {
+    return () => {
+      if (oscillatorRef.current) {
+        try {
+          oscillatorRef.current.stop();
+        } catch {
+          // ignore
+        }
+      }
+    };
+  }, []);
+
+  // Gentle museum ambient tone via Web Audio API when playing (or real <audio> when audioSrc exists)
   const togglePlay = () => {
+    if (audioSrc && audioElRef.current) {
+      if (isPlaying) {
+        audioElRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        audioElRef.current.playbackRate = speed;
+        audioElRef.current.play().catch(() => {});
+        setIsPlaying(true);
+      }
+      return;
+    }
     if (!isPlaying) {
       try {
         const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -70,16 +101,22 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
   };
 
   const handleSpeedToggle = () => {
-    if (speed === 1) setSpeed(1.25);
-    else if (speed === 1.25) setSpeed(1.5);
-    else setSpeed(1);
+    const nextSpeed = speed === 1 ? 1.25 : speed === 1.25 ? 1.5 : 1;
+    setSpeed(nextSpeed);
+    if (audioElRef.current) {
+      audioElRef.current.playbackRate = nextSpeed;
+    }
   };
 
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-    setCurrentTime(Math.round(ratio * totalDurationSeconds));
+    const targetTime = Math.round(ratio * totalDurationSeconds);
+    setCurrentTime(targetTime);
+    if (audioElRef.current) {
+      audioElRef.current.currentTime = targetTime;
+    }
   };
 
   const formatTime = (secs: number) => {
@@ -93,9 +130,21 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
   return (
     <div className="audio-player-wrapper" data-name="Audio explicativo">
       <div className="audio-section-header" data-name="Título del audio">
-        <h3 className="section-title">Explicación: futurismo</h3>
+        <h3 className="section-title">{heading}</h3>
         <Headphones size={20} color="#24231f" strokeWidth={1.8} />
       </div>
+
+      {audioSrc && (
+        <audio
+          ref={audioElRef}
+          src={audioSrc}
+          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onEnded={() => {
+            setIsPlaying(false);
+            setCurrentTime(0);
+          }}
+        />
+      )}
 
       <div className="audio-player-box" data-name="Reproductor visual">
         <div className="player-top-row" data-name="Controles del audio">
@@ -153,9 +202,23 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
             <span>{formatTime(totalDurationSeconds)}</span>
           </div>
         </div>
+
+        {pendingNotice && !audioSrc && (
+          <div className="audio-pending-note" data-name="Estado del recurso">
+            {pendingNotice}
+          </div>
+        )}
       </div>
 
       <style>{`
+        .audio-pending-note {
+          font-family: var(--font-sans);
+          font-size: 10px;
+          color: #d7d2c7;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          padding-top: 10px;
+          line-height: 1.4;
+        }
         .audio-player-wrapper {
           display: flex;
           flex-direction: column;

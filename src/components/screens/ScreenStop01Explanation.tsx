@@ -17,7 +17,7 @@ export const ScreenStop01Explanation: React.FC = () => {
         <ProgressBar
           routeName="CONFLICTO"
           currentStop={1}
-          totalStops={12}
+          totalStops={10}
           isCompleted={true}
           accentColor="#b22d6e"
         />

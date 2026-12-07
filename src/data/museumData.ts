@@ -9,7 +9,7 @@ export const ROUTES: Record<string, RouteInfo> = {
     title: 'Conflicto',
     description:
       'Hemos encontrado un archivo histórico que contiene documentos sobre los grandes conflictos del siglo XX. Sin embargo, alguien ha eliminado las conexiones entre las obras, alterando su orden y fragmentando el relato. Tu misión es recuperar las conexiones perdidas y reconstruir el relato antes de que el archivo desaparezca definitivamente.',
-    stopsCount: 12,
+    stopsCount: 10,
     available: true,
     accentColor: '#b22d6e',
     bgSoftColor: '#fceaf2',
@@ -61,17 +61,15 @@ export const ROUTES: Record<string, RouteInfo> = {
 
 export const CONFLICTO_MILESTONES: StopMilestone[] = [
   { index: 1, numberStr: '01', name: 'Guerrapittura', isAvailable: true, isCompleted: false, x: 6, y: 19 },
-  { index: 2, numberStr: '02', name: '02 · Documento 02', isAvailable: false, isCompleted: false, x: 236, y: 19 },
-  { index: 3, numberStr: '03', name: '03 · Documento 03', isAvailable: false, isCompleted: false, x: 236, y: 148 },
-  { index: 4, numberStr: '04', name: '04 · Documento 04', isAvailable: false, isCompleted: false, x: 6, y: 148 },
-  { index: 5, numberStr: '05', name: '05 · Documento 05', isAvailable: false, isCompleted: false, x: 6, y: 277 },
-  { index: 6, numberStr: '06', name: '06 · Documento 06', isAvailable: false, isCompleted: false, x: 236, y: 277 },
-  { index: 7, numberStr: '07', name: '07 · Documento 07', isAvailable: false, isCompleted: false, x: 236, y: 406 },
-  { index: 8, numberStr: '08', name: '08 · Documento 08', isAvailable: false, isCompleted: false, x: 6, y: 406 },
-  { index: 9, numberStr: '09', name: '09 · Documento 09', isAvailable: false, isCompleted: false, x: 6, y: 535 },
-  { index: 10, numberStr: '10', name: '10 · Documento 10', isAvailable: false, isCompleted: false, x: 236, y: 535 },
-  { index: 11, numberStr: '11', name: '11 · Documento 11', isAvailable: false, isCompleted: false, x: 236, y: 664 },
-  { index: 12, numberStr: '12', name: '12 · Documento 12', isAvailable: false, isCompleted: false, x: 6, y: 664 }
+  { index: 2, numberStr: '02', name: 'El acorazado Potemkin', isAvailable: false, isCompleted: false, x: 236, y: 19 },
+  { index: 3, numberStr: '03', name: 'Elegir un bando', isAvailable: false, isCompleted: false, x: 236, y: 148 },
+  { index: 4, numberStr: '04', name: 'Monstruos', isAvailable: false, isCompleted: false, x: 6, y: 148 },
+  { index: 5, numberStr: '05', name: 'Crucifixión', isAvailable: false, isCompleted: false, x: 6, y: 277 },
+  { index: 6, numberStr: '06', name: 'Crónicas -incompletas- de la realidad', isAvailable: false, isCompleted: false, x: 236, y: 277 },
+  { index: 7, numberStr: '07', name: 'Cuestionamiento del sistema', isAvailable: false, isCompleted: false, x: 236, y: 406 },
+  { index: 8, numberStr: '08', name: 'Práctica y representación del cuerpo', isAvailable: false, isCompleted: false, x: 6, y: 406 },
+  { index: 9, numberStr: '09', name: 'La crisis del sida y globalización', isAvailable: false, isCompleted: false, x: 6, y: 535 },
+  { index: 10, numberStr: '10', name: 'El conflicto en la condición humana', isAvailable: false, isCompleted: false, x: 236, y: 535 }
 ];
 
 export const LANGUAGES = [

@@ -5,6 +5,15 @@ export type ScreenType =
   | 'stop-01-explanation'
   | 'hintergrund-detail'
   | 'stop-02-scan'
+  | 'stop-03'
+  | 'stop-04'
+  | 'stop-05'
+  | 'stop-06'
+  | 'stop-07'
+  | 'stop-08'
+  | 'stop-09'
+  | 'stop-10'
+  | 'archive-reconstructed'
   | 'language-select';
 
 export type RouteId = 'color' | 'identidad' | 'conflicto' | 'custom';
@@ -51,4 +60,53 @@ export interface StopQuestion {
   question: string;
   instruction: string;
   options: QuestionOption[];
+}
+
+export type MultimediaType = 'audio' | 'video' | 'gallery';
+
+export interface MultimediaGalleryItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  caption: string;
+  imageSrc?: string;
+}
+
+export interface StopMultimedia {
+  type: MultimediaType;
+  label: string;
+  title: string;
+  description: string;
+  src?: string;
+  durationSeconds?: number;
+  galleryItems?: MultimediaGalleryItem[];
+}
+
+export interface AdditionalDocumentInfo {
+  title: string;
+  contextNote: string;
+}
+
+export interface ConflictoStopData {
+  stopNumber: number;
+  numberStr: string;
+  screenId: ScreenType;
+  title: string;
+  artworkPrincipal: string;
+  artworkName: string;
+  artworkAuthorYear: string;
+  artworkImageSrc?: string;
+  documentLabel: string;
+  documentText: string;
+  question: string;
+  instruction: string;
+  options: QuestionOption[];
+  correctKey: 'A' | 'B' | 'C';
+  feedbackHeading: string;
+  feedbackText: string;
+  multimedia: StopMultimedia;
+  additionalDocument: AdditionalDocumentInfo;
+  nextScreen: ScreenType;
+  nextLabel: string;
+  nextHint: string;
 }

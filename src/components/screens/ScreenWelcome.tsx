@@ -41,7 +41,7 @@ export const ScreenWelcome: React.FC = () => {
           </p>
         </section>
 
-        <section className="route-cards-list" data-name="Opciones de ruta">
+        <section id="route-cards-section" className="route-cards-list" data-name="Opciones de ruta">
           {/* Option A: Color */}
           <div
             className="route-card color-card"

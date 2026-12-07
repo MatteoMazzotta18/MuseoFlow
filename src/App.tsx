@@ -6,6 +6,8 @@ import { ScreenStop01Question } from './components/screens/ScreenStop01Question'
 import { ScreenStop01Explanation } from './components/screens/ScreenStop01Explanation';
 import { ScreenHintergrundDetail } from './components/screens/ScreenHintergrundDetail';
 import { ScreenStop02Scan } from './components/screens/ScreenStop02Scan';
+import { ScreenStopDetail } from './components/screens/ScreenStopDetail';
+import { ScreenArchiveReconstructed } from './components/screens/ScreenArchiveReconstructed';
 import { ScreenLanguageSelect } from './components/screens/ScreenLanguageSelect';
 import { ModalPotemkinArtwork } from './components/modals/ModalPotemkinArtwork';
 import { ModalStop02Reflection } from './components/modals/ModalStop02Reflection';
@@ -29,6 +31,24 @@ const AppContent: React.FC = () => {
         return <ScreenHintergrundDetail />;
       case 'stop-02-scan':
         return <ScreenStop02Scan />;
+      case 'stop-03':
+        return <ScreenStopDetail stopNumber={3} />;
+      case 'stop-04':
+        return <ScreenStopDetail stopNumber={4} />;
+      case 'stop-05':
+        return <ScreenStopDetail stopNumber={5} />;
+      case 'stop-06':
+        return <ScreenStopDetail stopNumber={6} />;
+      case 'stop-07':
+        return <ScreenStopDetail stopNumber={7} />;
+      case 'stop-08':
+        return <ScreenStopDetail stopNumber={8} />;
+      case 'stop-09':
+        return <ScreenStopDetail stopNumber={9} />;
+      case 'stop-10':
+        return <ScreenStopDetail stopNumber={10} />;
+      case 'archive-reconstructed':
+        return <ScreenArchiveReconstructed />;
       case 'language-select':
         return <ScreenLanguageSelect />;
       default:
@@ -39,11 +59,19 @@ const AppContent: React.FC = () => {
   const navItems: Array<{ id: ScreenType; label: string }> = [
     { id: 'welcome', label: '1. Bienvenida' },
     { id: 'route-map', label: '2. Mapa' },
-    { id: 'stop-01-question', label: '3. Parada 01' },
-    { id: 'stop-01-explanation', label: '4. Explicación' },
-    { id: 'hintergrund-detail', label: '4A. Hintergrund' },
-    { id: 'stop-02-scan', label: '5. Parada 02' },
-    { id: 'language-select', label: 'Idioma' }
+    { id: 'stop-01-question', label: 'P01' },
+    { id: 'stop-01-explanation', label: 'P01 · Exp' },
+    { id: 'hintergrund-detail', label: 'P01A' },
+    { id: 'stop-02-scan', label: 'P02' },
+    { id: 'stop-03', label: 'P03' },
+    { id: 'stop-04', label: 'P04' },
+    { id: 'stop-05', label: 'P05' },
+    { id: 'stop-06', label: 'P06' },
+    { id: 'stop-07', label: 'P07' },
+    { id: 'stop-08', label: 'P08' },
+    { id: 'stop-09', label: 'P09' },
+    { id: 'stop-10', label: 'P10' },
+    { id: 'archive-reconstructed', label: 'Final' }
   ];
 
   return (
@@ -135,6 +163,7 @@ const AppContent: React.FC = () => {
         .inspector-nav {
           display: flex;
           align-items: center;
+          flex-wrap: wrap;
           gap: 6px;
         }
 

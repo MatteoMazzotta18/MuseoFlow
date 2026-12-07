@@ -31,7 +31,7 @@ export const ScreenStop02Scan: React.FC = () => {
       <Header showBack={true} showMap={true} />
 
       <main className="stop-scan-content" data-name="Segunda parada">
-        <ProgressBar routeName="CONFLICTO" currentStop={2} totalStops={12} accentColor="#b22d6e" />
+        <ProgressBar routeName="CONFLICTO" currentStop={2} totalStops={10} accentColor="#b22d6e" />
 
         <section className="stop-theme" data-name="Tema de la parada">
           <span className="theme-eyebrow" data-name="Antetítulo">

@@ -30,7 +30,7 @@ export const ScreenStop01Question: React.FC = () => {
       <Header showBack={true} showMap={true} />
 
       <main className="stop-content" data-name="Primera parada">
-        <ProgressBar routeName="CONFLICTO" currentStop={1} totalStops={12} accentColor="#b22d6e" />
+        <ProgressBar routeName="CONFLICTO" currentStop={1} totalStops={10} accentColor="#b22d6e" />
 
         <section className="stop-header" data-name="Tema de la parada">
           <span className="stop-eyebrow" data-name="Antetítulo">

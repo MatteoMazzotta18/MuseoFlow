@@ -4,8 +4,16 @@ import { useMuseum } from '../../context/MuseumContext';
 import { CONFLICTO_MILESTONES, ROUTES } from '../../data/museumData';
 
 export const ModalQuickMap: React.FC = () => {
-  const { isQuickMapOpen, toggleQuickMap, selectedRoute, unlockedStops, completedStops, goToScreen } =
-    useMuseum();
+  const {
+    isQuickMapOpen,
+    toggleQuickMap,
+    selectedRoute,
+    unlockedStops,
+    completedStops,
+    isArchiveUnlocked,
+    navigateToStop,
+    goToScreen
+  } = useMuseum();
 
   if (!isQuickMapOpen) return null;
 
@@ -14,15 +22,7 @@ export const ModalQuickMap: React.FC = () => {
   const handleStopClick = (stopNum: number) => {
     if (!unlockedStops.includes(stopNum)) return;
     toggleQuickMap();
-    if (stopNum === 1) {
-      if (completedStops.includes(1)) {
-        goToScreen('stop-01-explanation');
-      } else {
-        goToScreen('stop-01-question');
-      }
-    } else if (stopNum === 2) {
-      goToScreen('stop-02-scan');
-    }
+    navigateToStop(stopNum);
   };
 
   return (
@@ -86,6 +86,18 @@ export const ModalQuickMap: React.FC = () => {
         </div>
 
         <div className="quick-map-footer">
+          {isArchiveUnlocked && (
+            <button
+              className="full-map-btn"
+              style={{ backgroundColor: route.accentColor, marginBottom: '8px' }}
+              onClick={() => {
+                toggleQuickMap();
+                goToScreen('archive-reconstructed');
+              }}
+            >
+              Ver Archivo Reconstruido
+            </button>
+          )}
           <button
             className="full-map-btn"
             onClick={() => {

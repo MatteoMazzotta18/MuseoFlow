@@ -6,31 +6,38 @@ import { useMuseum } from '../../context/MuseumContext';
 import { ROUTES, CONFLICTO_MILESTONES } from '../../data/museumData';
 
 export const ScreenRouteMap: React.FC = () => {
-  const { selectedRoute, unlockedStops, completedStops, goToScreen, t } = useMuseum();
+  const {
+    selectedRoute,
+    unlockedStops,
+    completedStops,
+    isArchiveUnlocked,
+    navigateToStop,
+    goToScreen,
+    t
+  } = useMuseum();
   const mapScrollRef = useRef<HTMLDivElement>(null);
 
   const route = ROUTES[selectedRoute] || ROUTES.conflicto;
 
   const handleStartTour = () => {
-    if (completedStops.includes(1)) {
-      goToScreen('stop-01-explanation');
-    } else {
-      goToScreen('stop-01-question');
+    if (isArchiveUnlocked) {
+      goToScreen('archive-reconstructed');
+      return;
     }
+    const nextUncompleted = [...unlockedStops]
+      .sort((a, b) => a - b)
+      .find((stopNum) => !completedStops.includes(stopNum));
+    if (nextUncompleted) {
+      navigateToStop(nextUncompleted);
+      return;
+    }
+    const latestUnlocked = Math.max(...unlockedStops, 1);
+    navigateToStop(latestUnlocked);
   };
 
   const handleMilestoneClick = (stopIndex: number) => {
     if (!unlockedStops.includes(stopIndex)) return;
-
-    if (stopIndex === 1) {
-      if (completedStops.includes(1)) {
-        goToScreen('stop-01-explanation');
-      } else {
-        goToScreen('stop-01-question');
-      }
-    } else if (stopIndex === 2) {
-      goToScreen('stop-02-scan');
-    }
+    navigateToStop(stopIndex);
   };
 
   return (
@@ -175,7 +182,11 @@ export const ScreenRouteMap: React.FC = () => {
             data-name="Acción principal"
           >
             <span className="start-btn-text" data-name="Etiqueta">
-              {completedStops.length > 0 ? 'Continuar' : t('start_journey')}
+              {isArchiveUnlocked
+                ? 'Ver Archivo Reconstruido'
+                : completedStops.length > 0
+                ? 'Continuar'
+                : t('start_journey')}
             </span>
             <div className="arrow-box">
               <ArrowRight size={20} color="#ffffff" strokeWidth={2.2} />
@@ -183,7 +194,9 @@ export const ScreenRouteMap: React.FC = () => {
           </button>
 
           <p className="swipe-instruction" data-name="Aclaración del mapa">
-            {t('swipe_map_note')}
+            {route.stopsCount === 10
+              ? 'Desliza el mapa para ver las 10 paradas.'
+              : t('swipe_map_note')}
           </p>
         </section>
       </main>
